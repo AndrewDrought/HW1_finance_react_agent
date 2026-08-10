@@ -1,0 +1,200 @@
+[
+  {
+    "test_id": "TC-001",
+    "query": "Скільки буде 10000 грн через 5 років під 12% річних зі щомісячною капіталізацією?",
+    "expected": "Виклик calculate_compound_interest і майбутня вартість приблизно 18167 грн.",
+    "actual": {
+      "answer": "За 5 років початкова сума 10 000 грн під 12% річних зі щомісячною капіталізацією зросте до 18 166,97 грн. Чистий прибуток складе 8 166,97 грн.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_compound_interest"
+      ],
+      "calculations": [
+        "future_value: 18166.97",
+        "profit: 8166.97"
+      ],
+      "warnings": []
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "calculate_compound_interest",
+        "args": {
+          "annual_rate": 12,
+          "compounds_per_year": 12,
+          "years": 5,
+          "principal": 10000
+        }
+      }
+    ],
+    "elapsed_ms": 1983,
+    "complexity": "simple",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "mode": "live"
+  },
+  {
+    "test_id": "TC-002",
+    "query": "Який буде щомісячний платіж за кредитом 500000 грн під 18% на 5 років?",
+    "expected": "Виклик calculate_loan_payment, щомісячний ануїтетний платіж та переплата.",
+    "actual": {
+      "answer": "Для кредиту на суму 500 000 грн строком на 5 років під 18% річних щомісячний платіж становить 12 696,71 грн. Загальна сума виплат дорівнює 761 802,82 грн, а переплата — 261 802,82 грн.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_loan_payment"
+      ],
+      "calculations": [
+        "principal: 500000.0",
+        "annual_rate_percent: 18.0",
+        "years: 5.0",
+        "payment: 12696.71",
+        "total_paid: 761802.82",
+        "overpayment: 261802.82"
+      ],
+      "warnings": []
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "calculate_loan_payment",
+        "args": {
+          "annual_rate": 18,
+          "principal": 500000,
+          "years": 5
+        }
+      }
+    ],
+    "elapsed_ms": 2375,
+    "complexity": "simple",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "mode": "live"
+  },
+  {
+    "test_id": "TC-003",
+    "query": "У мене вже є 100000 грн, хочу 300000 грн через 3 роки при 8% річних. Також дохід 60000 грн/міс, обов'язкові витрати 35000. Порахуй потрібний внесок і чи вписується він у бюджет.",
+    "expected": "Виклики calculate_savings_goal та analyze_monthly_budget, потім спільний висновок.",
+    "actual": {
+      "answer": "Для досягнення мети 300 000 грн за 3 роки при 8% річних необхідний щомісячний внесок 4 267,27 грн. Ваш залишок після обов'язкових витрат становить 25 000 грн, тому необхідний внесок повністю вписується в бюджет, залишаючи 20 732,73 грн на інші витрати.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_savings_goal",
+        "analyze_monthly_budget"
+      ],
+      "calculations": [
+        "required_monthly_contribution: 4267.27",
+        "after_fixed_expenses: 25000.0",
+        "flexible_after_savings: 25000.0"
+      ],
+      "warnings": []
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "calculate_savings_goal",
+        "args": {
+          "target_amount": 300000,
+          "annual_rate": 8,
+          "current_amount": 100000,
+          "years": 3
+        }
+      },
+      {
+        "name": "analyze_monthly_budget",
+        "args": {
+          "fixed_expenses": 35000,
+          "desired_savings_rate": 0,
+          "monthly_income": 60000
+        }
+      }
+    ],
+    "elapsed_ms": 2953,
+    "complexity": "medium",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "mode": "live"
+  },
+  {
+    "test_id": "TC-004",
+    "query": "Хочу взяти авто: кредит 400000 грн під 16% на 4 роки. Мій дохід 70000 грн, фіксовані витрати 38000 грн. Паралельно хочу накопичити 200000 грн за 2 роки, вже маю 50000 грн, очікую 7% річних. Оціни кредит, бюджет і ціль накопичення.",
+    "expected": "Три tools: кредит, бюджет, ціль накопичення; інтегрований висновок.",
+    "actual": {
+      "answer": "Ваш автокредит на 4 роки потребуватиме щомісячного платежу 11336.11 грн (переплата 144133.39 грн). Для цілі накопичення 200000 грн за 2 роки потрібно відкладати по 5549.22 грн на місяць. Після сплати кредиту та внесків на накопичення у вас залишатиметься 15114.67 грн на змінні витрати з урахуванням доходу 70000 грн та фіксованих витрат 38000 грн.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_loan_payment",
+        "analyze_monthly_budget",
+        "calculate_savings_goal"
+      ],
+      "calculations": [
+        "Щомісячний платіж за кредит: 11336.11 грн",
+        "Переплата за кредитом: 144133.39 грн",
+        "Необхідний щомісячний внесок на накопичення: 5549.22 грн",
+        "Залишок на змінні витрати після виплат і заощаджень: 15114.67 грн"
+      ],
+      "warnings": []
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "calculate_loan_payment",
+        "args": {
+          "years": 4,
+          "annual_rate": 16,
+          "payments_per_year": 12,
+          "principal": 400000
+        }
+      },
+      {
+        "name": "analyze_monthly_budget",
+        "args": {
+          "fixed_expenses": 38000,
+          "monthly_income": 70000
+        }
+      },
+      {
+        "name": "calculate_savings_goal",
+        "args": {
+          "annual_rate": 7,
+          "current_amount": 50000,
+          "years": 2,
+          "target_amount": 200000
+        }
+      }
+    ],
+    "elapsed_ms": 4671,
+    "complexity": "complex",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "mode": "live"
+  },
+  {
+    "test_id": "TC-005",
+    "query": "Коротко поясни різницю між простим і складним відсотком без розрахунків.",
+    "expected": "Пояснення без tool call, оскільки точний числовий розрахунок не потрібен.",
+    "actual": {
+      "answer": "Простий відсоток нараховується лише на початкову суму інвестиції чи кредиту протягом усього періоду, тому сума нарахувань залишається незмінною. Складний відсоток нараховується як на початкову суму, так і на накопичені раніше відсотки («відсотки на відсотки»), через що капітал або борг зростає швидше за експонентою.",
+      "confidence": 1.0,
+      "sources": [],
+      "calculations": [],
+      "warnings": []
+    },
+    "status": "success",
+    "steps": 1,
+    "tool_calls": [],
+    "elapsed_ms": 2063,
+    "complexity": "no_tool",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "mode": "live"
+  }
+]
